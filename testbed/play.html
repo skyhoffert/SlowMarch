@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Slow March</title>
+<link rel="stylesheet" href="play.css">
+</head>
+<body>
+  <canvas id="game-canvas"></canvas>
+
+  <div id="hud">
+    <span id="turn-label"></span>
+    <div id="hud-right">
+      <button id="end-turn-btn" class="primary">End Turn</button>
+      <a class="exit-link" href="index.html">Exit to Editor</a>
+    </div>
+  </div>
+
+  <p id="game-status" class="hint"></p>
+
+  <div id="action-panel" hidden>
+    <div id="action-main-row" class="action-row">
+      <button class="action-btn" id="action-defend-btn" data-action="defend" title="Defend">&#9960;</button>
+      <button class="action-btn" id="action-move-btn" data-action="move" title="Move">&#10148;</button>
+      <button class="action-btn" id="action-build-btn" data-action="build" title="Build">&#9874;</button>
+    </div>
+    <div id="action-build-row" class="action-row" hidden>
+      <button class="action-btn" id="action-build-back-btn" title="Back">&#8592;</button>
+      <button class="action-btn" id="action-build-house-btn" title="House">&#8962;</button>
+      <button class="action-btn" id="action-build-wall-btn" title="Wall">&#9638;</button>
+    </div>
+    <div id="action-subtext"></div>
+  </div>
+
+  <div id="unit-panel" hidden>
+    <div class="unit-panel-title">
+      <span id="unit-panel-type"></span><span id="unit-panel-id"></span>
+    </div>
+    <div class="unit-panel-row">
+      <span class="unit-panel-symbol">&#9733;</span>
+      <div id="unit-panel-rank" class="pip-row"></div>
+    </div>
+    <div class="unit-panel-row">
+      <span class="unit-panel-symbol">&#9829;</span>
+      <div id="unit-panel-health" class="pip-row"></div>
+    </div>
+    <div class="unit-panel-row">
+      <span class="unit-panel-symbol">&#10148;</span>
+      <span id="unit-panel-move" class="unit-panel-value"></span>
+    </div>
+    <div class="unit-panel-row">
+      <span class="unit-panel-symbol">&#9678;</span>
+      <span id="unit-panel-range" class="unit-panel-value"></span>
+    </div>
+  </div>
+
+  <div id="building-panel" hidden>
+    <div class="unit-panel-title">
+      <span id="building-panel-type"></span><span id="building-panel-id"></span>
+      <button id="building-deconstruct-btn" class="panel-cancel-btn" title="Deconstruct">&#9935;</button>
+    </div>
+    <div class="unit-panel-row">
+      <span class="unit-panel-symbol">&#9642;</span>
+      <div id="building-panel-health" class="pip-row"></div>
+    </div>
+    <div id="building-intent-row" class="action-row" hidden>
+      <button class="action-btn" id="building-generate-btn" title="Generate a basic unit">&#8853;</button>
+      <button class="action-btn" id="building-defend-btn" title="Defend (repair)">&#9960;</button>
+    </div>
+    <div id="building-intent-progress-row" class="unit-panel-row" hidden>
+      <span class="unit-panel-symbol">&#8987;</span>
+      <div id="building-intent-progress" class="pip-row"></div>
+    </div>
+    <div id="building-panel-status"></div>
+  </div>
+
+  <div id="construction-panel" hidden>
+    <div class="unit-panel-title">
+      <span id="construction-panel-type"></span><span id="construction-panel-id"></span>
+      <button id="construction-cancel-btn" class="panel-cancel-btn" title="Cancel construction">&#10005;</button>
+    </div>
+    <div class="unit-panel-row">
+      <span class="unit-panel-symbol">&#9874;</span>
+      <div id="construction-panel-progress" class="pip-row"></div>
+    </div>
+    <div id="construction-panel-status"></div>
+  </div>
+
+  <script src="mapio.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

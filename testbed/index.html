@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Slow March Testbed</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Slow March Testbed</h1>
+    <a class="back-link" href="../index.html">&larr; Back to Slow March</a>
+  </header>
+
+  <main>
+    <section id="select-phase" class="phase active">
+      <h2>1. Select a Map</h2>
+      <div class="row">
+        <label for="map-select">Map from maps/ folder:</label>
+        <select id="map-select"></select>
+        <button id="load-map-btn">Load</button>
+      </div>
+      <div class="row">
+        <label for="map-file-input">...or load a PNG from your computer:</label>
+        <input type="file" id="map-file-input" accept="image/png,image/jpeg">
+      </div>
+      <div class="row">
+        <label for="save-file-input">...or load an existing saved map:</label>
+        <button id="load-save-btn">Load .slowmarch</button>
+        <input type="file" id="save-file-input" accept=".slowmarch,.battdle" hidden>
+      </div>
+      <p id="select-status" class="status"></p>
+    </section>
+
+    <section id="adjust-phase" class="phase">
+      <h2>2. Adjust Land / Water Conversion</h2>
+      <div class="row">
+        <label for="tile-size">Tile size: <span id="tile-size-val"></span>px</label>
+        <input type="range" id="tile-size" min="1" max="16" step="1" value="4">
+      </div>
+      <div class="row">
+        <label for="water-threshold">Water sensitivity: <span id="water-threshold-val"></span></label>
+        <input type="range" id="water-threshold" min="-100" max="100" step="1" value="10">
+      </div>
+      <canvas id="preview-canvas"></canvas>
+      <p class="hint">Blue overlay marks tiles classified as water. Adjust sliders until the grid matches the coastline.</p>
+      <div class="row actions">
+        <button id="back-to-select-btn">&larr; Choose Different Map</button>
+        <button id="commit-btn" class="primary">Commit Grid &rarr;</button>
+      </div>
+    </section>
+
+    <section id="view-phase" class="phase">
+      <h2>3. Map View</h2>
+      <canvas id="view-canvas"></canvas>
+      <p class="hint">Drag to pan/reposition the unit. Scroll to zoom.</p>
+      <div class="row actions">
+        <button id="edit-again-btn">&larr; Re-adjust Grid</button>
+        <button id="center-view-btn">Center &amp; Fit to View</button>
+        <button id="save-map-btn" class="primary">Save Map (.slowmarch)</button>
+      </div>
+
+      <h3>Paint Terrain</h3>
+      <div class="row actions">
+        <button id="paint-toggle-btn">Paint Map</button>
+      </div>
+      <div id="paint-controls" hidden>
+        <div class="row compact">
+          <label><input type="radio" name="paint-value" value="land" checked> Land</label>
+          <label><input type="radio" name="paint-value" value="water"> Water</label>
+        </div>
+        <div class="row">
+          <label for="paint-brush-size">Brush size: <span id="paint-brush-size-val"></span> tiles</label>
+          <input type="range" id="paint-brush-size" min="1" max="15" step="1" value="3">
+        </div>
+        <p class="hint">Click and drag on the map to paint. Panning and the scale marker are disabled while painting - toggle Paint Map off to use them again.</p>
+      </div>
+
+      <h3>Unit Scale Calibration</h3>
+      <div class="row compact">
+        <label><input type="radio" name="unit-type" value="basic" checked> Basic (radius 3)</label>
+        <label><input type="radio" name="unit-type" value="house"> House (radius 5)</label>
+      </div>
+      <div class="row">
+        <label for="unit-scale">World units per tile: <span id="unit-scale-val"></span></label>
+        <input type="range" id="unit-scale" min="2" max="40" step="1" value="12">
+      </div>
+      <p class="hint">Drag the marker on the map to compare unit size against the terrain. Adjust the slider until it looks right, then commit the scale.</p>
+      <div class="row actions">
+        <button id="readjust-scale-btn" hidden>&larr; Re-adjust Scale</button>
+        <button id="commit-scale-btn" class="primary">Commit Scale</button>
+      </div>
+      <p id="scale-status" class="status status-ok"></p>
+
+      <div class="row actions">
+        <button id="play-map-btn" class="primary">Play This Map &rarr;</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="mapio.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
