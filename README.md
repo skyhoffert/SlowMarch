@@ -17,7 +17,9 @@ It needs a local server: the map list doesn't load when the page is opened strai
 
 | Path | What it is |
 |---|---|
-| `index.html` | Landing page |
+| `index.html` | Everything around the game: sign-in, then the main menu and its pages |
+| `site/` | Sign-in, menu, account and donation page. Accounts are a username plus passkey, no email, on Supabase. Theme colors are at the top of `site.css` |
+| `supabase/sm_schema.sql` | Database setup for accounts, run by hand in the SQL editor of the shared slotsdle Supabase project |
 | `testbed/index.html`, `app.js` | Map editor: turn an image into a land/water grid, paint it, set unit scale, save |
 | `testbed/play.html`, `game.js` | The game: units, buildings, orders, turn resolution |
 | `testbed/mapio.js` | Shared by both: `.slowmarch` save format, terrain and movement rules |
@@ -30,6 +32,6 @@ Maps saved under the old name (`.battdle`) still load.
 
 - Combat (units already have health, rank and range)
 - More than one team
-- Shared games: accounts, saved state, the daily turn
+- Shared games: saved state, the daily turn
 
 Links are relative, so the site works under `/SlowMarch/` on GitHub Pages.

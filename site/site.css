@@ -1,0 +1,157 @@
+/* Served from here, not a font service, so nobody else sees our visitors. */
+@font-face {
+  font-family: "League Gothic";
+  src: url("fonts/league-gothic.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Libre Franklin";
+  src: url("fonts/libre-franklin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+/* The whole theme is these variables. Sea and land are the colors of the map images. */
+:root {
+  --sea: #46bcec;
+  --land: #e4e3df;
+  --ink: #0d1b24;
+  --army: #b3211b;
+  --display: "League Gothic", Impact, "Arial Narrow", sans-serif;
+  --font: "Libre Franklin", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(20rem, 1fr) auto;
+  background: var(--sea);
+  color: var(--ink);
+  font: 1.05rem/1.45 var(--font);
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 34rem;
+  padding: 2.5rem 1.5rem 1.5rem clamp(1.5rem, 6vw, 6rem);
+}
+
+#map { position: sticky; top: 0; height: 100vh; }
+.route { fill: none; stroke: var(--army); stroke-width: 3; stroke-dasharray: 8 6; }
+.army { fill: var(--army); }
+.enemy { fill: var(--ink); }
+
+h1 {
+  margin: 0 0 2rem;
+  font: 400 clamp(5rem, 13vw, 9.5rem)/0.86 var(--display);
+  text-transform: uppercase;
+}
+h2 { margin: 2rem 0 0.5rem; font: 400 2.2rem/1 var(--display); text-transform: uppercase; }
+section > h2:first-child { margin-top: 0; }
+p { margin: 0 0 1rem; }
+a { color: inherit; }
+
+/* Main menu: the highlighted entry gets a unit marker. */
+nav a, nav button {
+  display: block;
+  width: fit-content;
+  margin: 0;
+  padding: 0.2rem 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: 400 2.9rem/1.05 var(--display);
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+}
+nav a::before, nav button::before {
+  content: "";
+  display: inline-block;
+  width: 0;
+  height: 0.65em;
+  background: var(--army);
+  transition: width 0.15s, margin 0.15s;
+}
+nav a:hover::before, nav a:focus-visible::before,
+nav button:hover::before, nav button:focus-visible::before { width: 0.65em; margin-right: 0.4em; }
+
+/* A column of units marching in step. */
+#loading {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  background: var(--sea);
+}
+#loading i {
+  width: 1.5rem;
+  height: 1.5rem;
+  background: var(--army);
+  animation: march 1s steps(2, jump-none) infinite alternate;
+}
+@keyframes march { from { transform: translateX(-0.5rem); } to { transform: translateX(0.5rem); } }
+
+label { display: block; margin: 0.75rem 0 0.25rem; font-weight: 700; }
+input, section button {
+  display: block;
+  width: 100%;
+  max-width: 22rem;
+  padding: 0.7rem 0.8rem;
+  border: 2px solid var(--ink);
+  border-radius: 0;
+  background: var(--land);
+  color: var(--ink);
+  font: inherit;
+}
+section button {
+  margin-top: 0.6rem;
+  font: 400 1.5rem/1.1 var(--display);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  text-align: left;
+  cursor: pointer;
+}
+section button:hover { background: #fff; }
+section button.primary { background: var(--army); color: #fff; }
+section button.primary:hover { background: var(--ink); }
+button:disabled { opacity: 0.6; cursor: default; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+form { margin: 0 0 1.5rem; }
+form p { margin: 0.4rem 0; }
+summary { cursor: pointer; font-weight: 700; }
+dl { display: grid; grid-template-columns: max-content 1fr; gap: 0.3rem 1.5rem; margin: 0 0 1rem; }
+dt { font-weight: 700; }
+dd { margin: 0; overflow-wrap: anywhere; }
+
+#message { max-width: 22rem; padding: 0.7rem 0.8rem; background: var(--land); }
+#message.error { background: var(--ink); color: #fff; }
+#message:empty { display: none; }
+#new-code {
+  display: block;
+  max-width: 22rem;
+  padding: 1rem 0.8rem;
+  background: #fff;
+  font: 700 1.1rem monospace;
+  user-select: all;
+}
+#back { margin-top: 1.5rem; font-weight: 700; }
+footer { margin-top: auto; padding-top: 3rem; }
+footer p { margin: 0; }
+
+@media (max-width: 800px) {
+  body { display: block; }
+  main { min-height: 85vh; }
+  #map { position: static; display: block; width: 100%; height: auto; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
